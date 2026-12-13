@@ -4,6 +4,6 @@ def conectar():
     return psycopg.connect(
         dbname="erp",
         user="postgres",
-        password="######",
+        password="??????",
         host="localhost"
     )

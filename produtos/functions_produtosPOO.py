@@ -3,13 +3,8 @@ from dataclasses import dataclass
 
 from database import conectar
 
-
-# ---------------------------------------------------------------------------
-# ENTIDADE
-# ---------------------------------------------------------------------------
 @dataclass
 class Produto:
-    """Representa um produto do estoque e valida seus próprios dados."""
 
     nome: str
     preco: float
@@ -33,15 +28,10 @@ class Produto:
         )
 
 
-# ---------------------------------------------------------------------------
-# ACESSO A DADOS (só fala com o banco)
-# ---------------------------------------------------------------------------
 class ProdutoRepository:
-    """Responsável exclusivamente pelas operações SQL."""
 
     @contextmanager
     def _cursor(self, commit=False):
-        """Abre conexão/cursor e garante commit, rollback e fechamento."""
         conexao = conectar()
         try:
             cursor = conexao.cursor()
@@ -168,12 +158,7 @@ class ProdutoRepository:
 
             return cursor.rowcount > 0
 
-
-# ---------------------------------------------------------------------------
-# REGRAS DE NEGÓCIO
-# ---------------------------------------------------------------------------
 class EstoqueService:
-    """Regras do estoque, sem print/input."""
 
     def __init__(self, usuario_id, repository=None):
         self.usuario_id = usuario_id
@@ -183,7 +168,7 @@ class EstoqueService:
         return self.repository.listar(self.usuario_id)
 
     def cadastrar(self, nome, preco, quantidade):
-        produto = Produto(nome, preco, quantidade)  # valida aqui
+        produto = Produto(nome, preco, quantidade)
         if self.repository.buscar(produto.nome, self.usuario_id):
             raise ValueError("Já existe um produto com esse nome.")
         self.repository.inserir(produto, self.usuario_id)

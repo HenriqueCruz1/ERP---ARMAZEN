@@ -1,161 +1,187 @@
-**Definição do que é?
+# ERP ARMAZEN
 
-Projeto inicialmente para estudos mas com possibilidade de crescer e virar uma aplicação real a longo prazo;
+**Sistema de gerenciamento de estoque desenvolvido com Python, Flask e PostgreSQL.**
 
-**Sobre a aplicação:
+O ERP ARMAZEN é um projeto de desenvolvimento web criado com o objetivo de aplicar conceitos de programação, orientação a objetos, arquitetura de software e integração com banco de dados.
 
-Estrutura baseada em um ERP, o foco no momento é criar a estrutura de estoque [12/08/2026]
+A aplicação permite o gerenciamento de produtos e controle de estoque por usuário, utilizando uma estrutura que separa as responsabilidades entre as camadas da aplicação.
 
-Documentação do processo de criação na tela de login.
+## Tecnologias utilizadas
 
-Organize oque terá no seu menu de entrada.
+- **Python:** linguagem principal do backend.
+- **Flask:** framework utilizado para construção da aplicação web.
+- **PostgreSQL:** banco de dados relacional.
+- **Psycopg:** integração entre Python e PostgreSQL.
+- **HTML5 e CSS3:** estrutura e estilização das interfaces.
+- **JavaScript:** interações e comunicação com o backend.
+- **Git e GitHub:** versionamento e gerenciamento do código.
 
-- input de login
+## Funcionalidades
 
-------------------------
-        login
-------------------------
+### Autenticação de usuários
+- Login de usuários.
+- Validação de credenciais.
+- Armazenamento seguro de senhas utilizando hash PBKDF2-HMAC-SHA256 com salt.
+- Gerenciamento de sessão.
 
-- input de senha
+### Gerenciamento de produtos
+- Cadastro de produtos.
+- Listagem de produtos.
+- Busca de produtos.
+- Atualização de informações.
+- Exclusão de produtos.
+- Controle de quantidade e preço.
 
-------------------------
-        senha
-------------------------
+### Controle de acesso
+- Associação dos produtos aos respectivos usuários.
+- Isolamento dos dados de estoque por usuário.
+- Validação de propriedade dos registros nas operações de consulta e alteração.
 
-faça as camadas de proteção.
+## Arquitetura do projeto
 
---- para não confundir eu criei funções distintas def verifica_senha, def verifica_email --- 
+O backend utiliza uma organização baseada na separação de responsabilidades, dividindo as operações entre serviços e repositórios.
 
-Especificação de camadas teste // Projetando arquitetura de filtros. 
+Fluxo principal:
 
-1° proteção de borda - failfast (nulos, vazios, espaços)
+```text
+          Usuário
+             |
+             v
+       Interface Web
+             |
+             v
+        Flask / App
+             |
+             v
+         Services
+      (Regras de negócio)
+             |
+             v
+        Repositories
+      (Acesso aos dados)
+             |
+             v
+         PostgreSQL
+```
 
-2° proteção de negocio(contém arroba, se é maior que 50)
+Essa organização busca facilitar a manutenção, reutilização de código e evolução da aplicação.
 
-3° permitir acesso ao core da aplicação (até que os dados estiverem seguros)
+## Estrutura do projeto
 
-Modelagem de dados:
+```text
+ERP-ARMAZEN/
+│
+├── app.py
+├── database.py
+│
+├── usuarios/
+│   ├── functions_usuarios.py
+│   └── menu_usuarios.py
+│
+├── produtos/
+│   ├── functions_produtosPOO.py
+│   └── menu_produtos.py
+│
+├── templates/
+│   ├── login.html
+│   └── produtos.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   │
+│   └── js/
+│       └── produtos.js
+│
+└── README.md
+```
 
-+ O cadastro do úsuario, acesso e validação básica, foram implementados.
+*Estrutura ilustrativa baseada na organização atual do projeto.*
 
-++ Estou estudando formas de validação com hash e JWT.
+## Banco de dados
 
-++ estou fazendo o sistema de movimentação interna de saldo com um CRUD
+O projeto utiliza PostgreSQL para persistência dos dados.
 
-+ Quando a função busca uma informação no laço e retorna um valor sobre uma variavel use return, ela já vai encerrar a função caso encontre ou não a informação e entregar o valor final.
+Entre as principais entidades estão:
 
-+ Quando a função só executa uma tarefa dentro do sistema (exp: atualiza ou remove um dado) use uma condicional true/false para a execução da ação.
+**Usuários**
+- Identificador.
+- Login.
+- Hash da senha.
+- Data de criação.
 
-Teste de funções CRUD
+**Produtos**
+- Identificador.
+- Nome.
+- Preço.
+- Quantidade em estoque.
+- Identificador do usuário responsável.
 
-** Cadastro
-nome vazio - Ok
-preço inválido - Ok
-preço negativo - Ok
-quantidade inválida - Ok
-quantidade negativa - Ok
+Os produtos possuem relacionamento com os usuários, permitindo que cada usuário visualize e gerencie seu próprio estoque.
 
-** Busca
-produto existente - Ok
-produto inexistente - Ok
-maiúsculas/minúsculas - Ok
-entrada vazia - Ok
+## Como executar
 
-** Edição
-produto existente - Ok
-produto inexistente - Ok
-preço/quantidade inválidos - Ok
-entrada vazia - Ok
+### Pré-requisitos
 
-** Remoção
-existente - Ok
-inexistente - Ok
-estoque vazio - OK
-entrada vazia - Ok
+- Python instalado.
+- PostgreSQL instalado e configurado.
+- Git.
+- Banco de dados criado para a aplicação.
 
-** Listagem
-estoque com produtos - Ok
-estoque vazio - Ok
+### Configuração
 
-** Menu
-opção válida - Ok
-opção inexistente - Ok
-entrada que não seja número - Ok
-entrada vazia - Ok
+1. Clone o repositório:
 
-** PostgreSQL
+```bash
+git clone URL_DO_REPOSITORIO
+```
 
-Acessar postgre pelo terminal: sudo -u postgres psql
+2. Acesse a pasta do projeto:
 
-CREATE DATABASE erp; - (criei um banco de dados chamado erp)
+```bash
+cd ERP-ARMAZEN
+```
 
-- acesse o banco usando \c erp no terminal enquanto estiver conectado ao psql
-- vamos criar nossa primeira tabela, o psql não vai aceitar se ela estiver vazia, então o passo a passo segue:
+3. Crie e ative um ambiente virtual:
 
-+ CREATE TABLE produtos (
-        nome VARCHAR(100) (no terminal são 4 espaços ou nenhum)
-);
+```bash
+python -m venv venv
+source venv/bin/activate
+```
 
-++ Criamos a tabela 'produtos' que recebe uma coluna chamada nome, que em cada linha podem ser escritos até 100 caracteres.
-+++ Visualize a tabela com o comando \dt
+4. Instale as dependências necessárias do projeto.
 
-** INSERINDO VALORES A TABELA
-Vamos inserir um produto na ta tabela;
+5. Configure a conexão com o PostgreSQL em `database.py`, conforme as configurações do seu ambiente.
 
-INSERT INTO produtos (nome)
-VALUES ('Notebook) no terminal se pode escrever tudo em uma linha só que o sistema aceita.
+6. Execute a aplicação:
 
-** INSERINDO UMA NOVA COLUNA.
-vamos inserir uma nova coluna na tabela;
-comando: ALTER TABLE produtos ADD preco NUMERIC(100)
+```bash
+python app.py
+```
 
-- Codificando o sistema de usuarios.
+7. Acesse a aplicação pelo endereço local disponibilizado pelo Flask.
 
-- Divisão do menu e suas funções cada um em seu arquivo.
+## Objetivos de desenvolvimento
 
--- Iniciando frontend para começar testes --
+O ERP ARMAZEN também funciona como projeto de aprendizado e evolução técnica, permitindo explorar conceitos importantes do desenvolvimento backend, como:
 
-- Finalizar a integração com o SQl
-* Vamos usar o psycopg3 - é uma biblioteca qu conversa com o postgre
-pip install psycopg
+- Programação orientada a objetos.
+- Separação de responsabilidades.
+- Arquitetura em camadas.
+- Desenvolvimento de aplicações web.
+- Integração com banco de dados relacionais.
+- Autenticação e segurança.
+- Operações CRUD.
+- Comunicação entre frontend e backend.
 
-Arquivos futuros:
+## Próximas melhorias
 
-produtos.py
-clientes.py
-vendas.py
-estoque.py
-fornecedores.py
-database.py - responsavel pela conexão
+- Ampliação da cobertura de testes automatizados.
+- Evolução da arquitetura e organização dos módulos.
+- Aprimoramento da validação de dados.
+- Expansão das funcionalidades de gerenciamento de estoque.
+- Melhorias na segurança e no tratamento de erros.
 
-defina a senha do SQL pelo terminal:
-\password postgres
-Informações da porta do banco de dados:
-\conninfo
+---
 
-Tasks of day
-
-** Alterar as funções trocando o banco de dados para SQL **
-
-+ Listar produtos (Ok)
-+ Buscar produto (Ok)
-+ Cadastrar produto (Ok)
-+ Remover produto (Ok)
-+ Editar produto (Ok)
-
-## Deixar tudo comentado
-
-** Iniciar frontend - Html, css, javascript.
-
-
-
-
-
-
-
-
-
-
-
-
-
+**ERP ARMAZEN — Projeto de estudo e portfólio em desenvolvimento.**
