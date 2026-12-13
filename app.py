@@ -2,10 +2,14 @@
 from flask import Flask, render_template, jsonify, request, session, redirect, url_for
 from usuarios.functions_usuarios import AuthService, CredenciaisInvalidasError
 from produtos.functions_produtosPOO import EstoqueService
+import os
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = "chave-temporaria-para-desenvolvimento"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
+
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("SECRET_KEY não configurada.")
 
 auth_service = AuthService()
 

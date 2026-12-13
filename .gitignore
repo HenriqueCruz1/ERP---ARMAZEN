@@ -1,0 +1,15 @@
+# Ambiente virtual
+venv/
+.venv/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Configurações locais
+.vscode/
